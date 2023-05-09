@@ -1,0 +1,15 @@
+server:
+  port: 8082
+
+teravin:
+  kone:
+    endian: BIG
+    timeout: 60000
+    heartbeat: 5000
+    start-reconnect: 5000
+    end-reconnect: 160000
+    host:
+      - ip: 127.0.0.1
+        port: 2004
+      - ip: 127.0.0.1
+        port: 2005
