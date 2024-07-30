@@ -28,7 +28,7 @@ public class SocketManagerService extends AbstractSocketManagerService{
                 .nextValue(destinationCallDto.getSourceSide())
                 .nextValue(destinationCallDto.getDestinationFloor())
                 .nextValue(destinationCallDto.getDestinationSide())
-                .nextValue(destinationCallDto.getNumberOfPassanger())
+                .nextValue(destinationCallDto.getNumberOfPassenger())
                 .nextValue(destinationCallDto.getLift())
                 .build();
 

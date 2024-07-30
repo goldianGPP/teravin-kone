@@ -9,7 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 public abstract class AbstractSocketManagerService {
@@ -62,15 +63,34 @@ public abstract class AbstractSocketManagerService {
         });
     }
 
-    protected List<byte[]> sendMessageWithResponse(MessageCall messageCall){
-        if (socketClientServices.isEmpty()){
+    protected List<byte[]> sendMessageWithResponse(MessageCall messageCall) {
+        if (socketClientServices.isEmpty()) {
             throw new BusinessException("SKT-00001", "No Socket Connection");
         }
-        List<byte[]> messages = new ArrayList<>();
+
+        ExecutorService executorService = Executors.newFixedThreadPool(socketClientServices.size());
+        List<CompletableFuture<byte[]>> futures = new ArrayList<>();
+        List<byte[]> responses = new CopyOnWriteArrayList<>();
+
         socketClientServices.forEach(socketClientService -> {
-            messages.add(socketClientService.sendMessageWithResponse(messageCall));
+            CompletableFuture<byte[]> future = CompletableFuture.supplyAsync(() -> {
+                byte[] response = socketClientService.sendMessageWithResponse(messageCall);
+                responses.add(response);
+                return response;
+            }, executorService);
+            futures.add(future);
         });
 
-        return messages;
+        CompletableFuture<Object> anyOfFuture = CompletableFuture.anyOf(futures.toArray(new CompletableFuture[0]));
+
+        try {
+            anyOfFuture.get();
+            futures.forEach(future -> future.cancel(true));
+            return new ArrayList<>(responses);
+        } catch (InterruptedException | ExecutionException e) {
+            throw new RuntimeException("Failed to get response", e);
+        } finally {
+            executorService.shutdown();
+        }
     }
 }
