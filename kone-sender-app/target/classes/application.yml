@@ -3,13 +3,22 @@ server:
 
 teravin:
   kone:
-    endian: BIG
     timeout: 60000
-    heartbeat: 5000
-    start-reconnect: 5000
-    end-reconnect: 160000
-    host:
-      - ip: 127.0.0.1
+    disconnect:
+      minDelay: 5000
+      maxDelay: 160000
+    heartbeat:
+      interval: 5000
+    hosts:
+#      primary:
+#        ip: 127.0.0.1
+#        port: 2004
+#      backup:
+#        ip: 127.0.0.1
+#        port: 2005
+      primary:
+        ip: 192.168.6.136
         port: 2004
-      - ip: 127.0.0.1
-        port: 2005
+      backup:
+        ip: 192.168.6.22
+        port: 2004

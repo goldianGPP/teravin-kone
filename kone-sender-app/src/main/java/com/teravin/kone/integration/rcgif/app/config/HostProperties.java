@@ -4,16 +4,10 @@ import com.teravin.kone.integration.rcgif.app.domain.TcpHost;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-import java.util.List;
+import java.util.Map;
 
 @Data
 @ConfigurationProperties("teravin.kone")
-public class KoneProperties {
-
-    private String endian;
-    private int timeout;
-    private int heartbeat;
-    private int startReconnect;
-    private int endReconnect;
-    private List<TcpHost> host;
+public class HostProperties {
+    private Map<String, TcpHost> hosts;
 }

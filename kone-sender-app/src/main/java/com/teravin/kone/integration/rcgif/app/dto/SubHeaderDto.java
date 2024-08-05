@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Setter
 @Getter
-public class SubHeaderDto extends HeaderDto{
+public class SubHeaderDto extends HeaderDto {
 
     private String applicationMessageType;
     private String majorVersion;

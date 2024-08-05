@@ -5,9 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class DisconnectCallDto extends SubHeaderDto{
+public class DisconnectCallDto extends SubHeaderDto {
 
     private short reason;
-
-    private boolean reconnect;
 }

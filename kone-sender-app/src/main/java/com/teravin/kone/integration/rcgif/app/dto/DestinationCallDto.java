@@ -1,11 +1,11 @@
 package com.teravin.kone.integration.rcgif.app.dto;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Setter
-@Getter
-public class DestinationCallDto extends SubHeaderDto{
+import javax.validation.constraints.Size;
+
+@Data
+public class DestinationCallDto  {
 
     private short terminalId;
 
@@ -13,6 +13,7 @@ public class DestinationCallDto extends SubHeaderDto{
 
     private byte callState;
 
+    @Size(max = 32)
     private String passengerId;
 
     private byte sourceFloor;
@@ -25,5 +26,6 @@ public class DestinationCallDto extends SubHeaderDto{
 
     private byte numberOfPassenger;
 
+    @Size(max = 8)
     private String lift;
 }

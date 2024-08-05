@@ -3,7 +3,7 @@ package com.teravin.kone.integration.rcgif.app.web.rest;
 import com.teravin.kone.integration.rcgif.app.dto.DestinationCallDto;
 import com.teravin.kone.integration.rcgif.app.dto.DisconnectCallDto;
 import com.teravin.kone.integration.rcgif.app.dto.TransportationCallDto;
-import com.teravin.kone.integration.rcgif.app.service.SocketManagerService;
+import com.teravin.kone.integration.rcgif.app.service.MessageService;
 import org.apache.commons.codec.DecoderException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -13,15 +13,15 @@ import org.springframework.web.bind.annotation.*;
 public class MessageCallController {
 
     @Autowired
-    private SocketManagerService socketManagerService;
+    private MessageService messageService;
 
     @PostMapping("/send")
     public TransportationCallDto sendMessage(@RequestBody DestinationCallDto destinationCallDto) throws DecoderException, InterruptedException {
-        return socketManagerService.sendDestinationCallMessage(destinationCallDto);
+        return messageService.sendDestinationCallMessage(destinationCallDto);
     }
 
     @PostMapping("send/disconnect")
     public void sendMessage(@RequestBody DisconnectCallDto disconnectCallDto) throws DecoderException, InterruptedException {
-        socketManagerService.sendDisconnectMessage(disconnectCallDto);
+        messageService.sendDisconnectMessage(disconnectCallDto);
     }
 }
