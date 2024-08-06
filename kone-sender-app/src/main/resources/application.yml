@@ -3,22 +3,24 @@ server:
 
 teravin:
   kone:
-    timeout: 60000
+    timeout:
+      host-timeout: 60000
+      request-timeout: 10000
     disconnect:
       minDelay: 5000
       maxDelay: 160000
     heartbeat:
       interval: 5000
     hosts:
-#      primary:
-#        ip: 127.0.0.1
-#        port: 2004
-#      backup:
-#        ip: 127.0.0.1
-#        port: 2005
       primary:
-        ip: 192.168.6.136
+        ip: 127.0.0.1
         port: 2004
       backup:
-        ip: 192.168.6.22
-        port: 2004
+        ip: 127.0.0.1
+        port: 2005
+#      primary:
+#        ip: 192.168.6.136
+#        port: 2004
+#      backup:
+#        ip: 192.168.6.22
+#        port: 2004

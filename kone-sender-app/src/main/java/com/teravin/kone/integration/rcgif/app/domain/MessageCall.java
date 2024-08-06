@@ -1,7 +1,5 @@
 package com.teravin.kone.integration.rcgif.app.domain;
 
-import com.teravin.kone.integration.rcgif.app.EndianSize;
-import com.teravin.kone.integration.rcgif.app.MessageType;
 import com.teravin.kone.integration.rcgif.app.dto.HeaderDto;
 import com.teravin.kone.integration.rcgif.app.dto.SubHeaderDto;
 import lombok.extern.slf4j.Slf4j;

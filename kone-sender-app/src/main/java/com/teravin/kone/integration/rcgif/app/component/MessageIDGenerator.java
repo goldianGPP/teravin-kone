@@ -1,7 +1,6 @@
 package com.teravin.kone.integration.rcgif.app.component;
 import org.springframework.stereotype.Component;
 
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Component
